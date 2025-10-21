@@ -14,7 +14,8 @@
       "clk_wiz_0": "",
       "v_tc_0": "",
       "xlslice_0": "",
-      "c_counter_binary_0": ""
+      "c_counter_binary_0": "",
+      "system_ila_0": ""
     },
     "ports": {
       "reset_n": {
@@ -178,6 +179,27 @@
             "value": "true"
           }
         }
+      },
+      "system_ila_0": {
+        "vlnv": "xilinx.com:ip:system_ila:1.1",
+        "xci_name": "design_1_system_ila_0_0",
+        "parameters": {
+          "C_ADV_TRIGGER": {
+            "value": "true"
+          },
+          "C_MON_TYPE": {
+            "value": "NATIVE"
+          },
+          "C_NUM_OF_PROBES": {
+            "value": "2"
+          },
+          "C_PROBE0_TYPE": {
+            "value": "0"
+          },
+          "C_PROBE1_TYPE": {
+            "value": "0"
+          }
+        }
       }
     },
     "nets": {
@@ -212,14 +234,32 @@
         "ports": [
           "v_tc_0/hsync_out",
           "hsync_out_0",
-          "c_counter_binary_0/SCLR"
-        ]
+          "c_counter_binary_0/SCLR",
+          "system_ila_0/probe0"
+        ],
+        "hdl_attributes": {
+          "DEBUG": {
+            "value": "true"
+          },
+          "MARK_DEBUG": {
+            "value": "true"
+          }
+        }
       },
       "v_tc_0_vsync_out": {
         "ports": [
           "v_tc_0/vsync_out",
-          "vsync_out_0"
-        ]
+          "vsync_out_0",
+          "system_ila_0/probe1"
+        ],
+        "hdl_attributes": {
+          "DEBUG": {
+            "value": "true"
+          },
+          "MARK_DEBUG": {
+            "value": "true"
+          }
+        }
       },
       "proc_sys_reset_0_peripheral_aresetn": {
         "ports": [
@@ -238,7 +278,8 @@
           "clk_wiz_0/clk_out2",
           "v_tc_0/clk",
           "c_counter_binary_0/CLK",
-          "proc_sys_reset_0/slowest_sync_clk"
+          "proc_sys_reset_0/slowest_sync_clk",
+          "system_ila_0/clk"
         ]
       },
       "c_counter_binary_0_Q": {

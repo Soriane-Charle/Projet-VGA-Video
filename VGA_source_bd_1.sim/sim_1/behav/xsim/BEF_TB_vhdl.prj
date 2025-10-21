@@ -1,0 +1,7 @@
+# compile vhdl design source files
+vhdl xil_defaultlib  \
+"../../../../VGA_source_bd_1.srcs/sources_1/new/BEF.vhd" \
+"../../../../VGA_source_bd_1.srcs/sim_1/new/BEF_TB.vhd" \
+
+# Do not sort compile order
+nosort

@@ -1,7 +1,7 @@
 --Copyright 1986-2020 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2020.1 (win64) Build 2902540 Wed May 27 19:54:49 MDT 2020
---Date        : Tue Oct 21 16:33:01 2025
+--Date        : Tue Oct 21 17:38:40 2025
 --Host        : PT-PC-E0214W running 64-bit major release  (build 9200)
 --Command     : generate_target design_1.bd
 --Design      : design_1
@@ -22,7 +22,7 @@ entity design_1 is
     vsync_out_0 : out STD_LOGIC
   );
   attribute CORE_GENERATION_INFO : string;
-  attribute CORE_GENERATION_INFO of design_1 : entity is "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=5,numReposBlks=5,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_clkrst_cnt=2,synth_mode=OOC_per_IP}";
+  attribute CORE_GENERATION_INFO of design_1 : entity is "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=6,numReposBlks=6,numNonXlnxBlks=0,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_clkrst_cnt=2,synth_mode=OOC_per_IP}";
   attribute HW_HANDOFF : string;
   attribute HW_HANDOFF of design_1 : entity is "design_1.hwdef";
 end design_1;
@@ -47,8 +47,8 @@ architecture STRUCTURE of design_1 is
     resetn : in STD_LOGIC;
     clk_in1 : in STD_LOGIC;
     clk_out1 : out STD_LOGIC;
-    locked : out STD_LOGIC;
-    clk_out2 : out STD_LOGIC
+    clk_out2 : out STD_LOGIC;
+    locked : out STD_LOGIC
   );
   end component design_1_clk_wiz_0_0;
   component design_1_v_tc_0_0 is
@@ -79,6 +79,13 @@ architecture STRUCTURE of design_1 is
     Q : out STD_LOGIC_VECTOR ( 7 downto 0 )
   );
   end component design_1_c_counter_binary_0_0;
+  component design_1_system_ila_0_0 is
+  port (
+    clk : in STD_LOGIC;
+    probe0 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    probe1 : in STD_LOGIC_VECTOR ( 0 to 0 )
+  );
+  end component design_1_system_ila_0_0;
   signal Net : STD_LOGIC;
   signal c_counter_binary_0_Q : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal clk_1 : STD_LOGIC;
@@ -87,7 +94,13 @@ architecture STRUCTURE of design_1 is
   signal proc_sys_reset_0_peripheral_aresetn : STD_LOGIC_VECTOR ( 0 to 0 );
   signal v_tc_0_active_video_out : STD_LOGIC;
   signal v_tc_0_hsync_out : STD_LOGIC;
+  attribute DEBUG : string;
+  attribute DEBUG of v_tc_0_hsync_out : signal is "true";
+  attribute MARK_DEBUG : boolean;
+  attribute MARK_DEBUG of v_tc_0_hsync_out : signal is std.standard.true;
   signal v_tc_0_vsync_out : STD_LOGIC;
+  attribute DEBUG of v_tc_0_vsync_out : signal is "true";
+  attribute MARK_DEBUG of v_tc_0_vsync_out : signal is std.standard.true;
   signal xlslice_0_Dout : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal NLW_clk_wiz_0_clk_out1_UNCONNECTED : STD_LOGIC;
   signal NLW_proc_sys_reset_0_mb_reset_UNCONNECTED : STD_LOGIC;
@@ -138,6 +151,12 @@ proc_sys_reset_0: component design_1_proc_sys_reset_0_0
       peripheral_aresetn(0) => proc_sys_reset_0_peripheral_aresetn(0),
       peripheral_reset(0) => NLW_proc_sys_reset_0_peripheral_reset_UNCONNECTED(0),
       slowest_sync_clk => clk_wiz_0_clk_out2
+    );
+system_ila_0: component design_1_system_ila_0_0
+     port map (
+      clk => clk_wiz_0_clk_out2,
+      probe0(0) => v_tc_0_hsync_out,
+      probe1(0) => v_tc_0_vsync_out
     );
 v_tc_0: component design_1_v_tc_0_0
      port map (

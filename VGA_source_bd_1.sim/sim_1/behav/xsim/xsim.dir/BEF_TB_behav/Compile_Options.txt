@@ -1,0 +1,1 @@
+-wto "63f2b9935fcf4a91afea46c3297630c8" --incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "secureip" -L "xpm" --snapshot "BEF_TB_behav" "xil_defaultlib.BEF_TB" -log "elaborate.log" 
